@@ -1,0 +1,371 @@
+:root {
+  --paper: #F5F0E9;
+  --ink: #001E25;
+  --signal-red: #E63A3F;
+  --muted-ink: #6B6B68;
+  --stroke: #C7BEB5;
+  --accent-text: #B92532;
+
+  --ease-editorial: cubic-bezier(0.22, 0.85, 0.25, 1);
+  --ease-drawer: cubic-bezier(0.2, 0.75, 0.25, 1);
+
+  --container-max: 1344px;
+  --gutter: 48px;
+  --header-height: 68px;
+}
+
+@media (max-width: 1199.98px) {
+  :root {
+    --gutter: 32px;
+  }
+}
+
+@media (max-width: 809.98px) {
+  :root {
+    --gutter: 20px;
+    --header-height: 60px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-space-grotesk), 'Space Grotesk', sans-serif;
+  line-height: 1.5;
+  overflow-x: clip;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+img,
+picture,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* Shared container matching reference max-width: 1344px */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Typography helpers matching reference presets */
+.font-display {
+  font-family: var(--font-barlow-condensed), 'Barlow Condensed', sans-serif;
+}
+
+.font-sans {
+  font-family: var(--font-space-grotesk), 'Space Grotesk', sans-serif;
+}
+
+.font-mono {
+  font-family: var(--font-ibm-plex-mono), 'IBM Plex Mono', monospace;
+}
+
+/* Section Label (preset 1g2rxfk) */
+.section-label {
+  font-family: var(--font-ibm-plex-mono), 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+  color: var(--muted-ink);
+  text-transform: uppercase;
+}
+
+.section-label--accent {
+  color: var(--accent-text);
+}
+
+.section-rule {
+  width: 100%;
+  height: 1px;
+  background-color: var(--stroke);
+}
+
+/* Display H2 preset (eqi2cm) */
+.heading-display {
+  font-family: var(--font-barlow-condensed), 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 112px;
+  line-height: 0.9;
+  letter-spacing: -0.022em;
+  color: var(--ink);
+  text-transform: uppercase;
+}
+
+@media (max-width: 1199.98px) {
+  .heading-display {
+    font-size: 80px;
+  }
+}
+
+@media (max-width: 809.98px) {
+  .heading-display {
+    font-size: 77px;
+  }
+}
+
+@media (max-width: 389.98px) {
+  .heading-display {
+    font-size: 62px;
+  }
+}
+
+/* Heading H3 preset (1uox6vg) */
+.heading-item {
+  font-family: var(--font-barlow-condensed), 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 42px;
+  line-height: 0.94;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  text-transform: uppercase;
+}
+
+@media (max-width: 1199.98px) {
+  .heading-item {
+    font-size: 30px;
+  }
+}
+
+@media (max-width: 809.98px) {
+  .heading-item {
+    font-size: 27px;
+  }
+}
+
+@media (max-width: 389.98px) {
+  .heading-item {
+    font-size: 24px;
+  }
+}
+
+/* Body copy preset (trrr45) */
+.body-copy {
+  font-family: var(--font-space-grotesk), 'Space Grotesk', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+
+.body-copy--muted {
+  color: var(--muted-ink);
+}
+
+/* Registration corner mark */
+.reg-corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+}
+
+.reg-corner::before,
+.reg-corner::after {
+  content: '';
+  position: absolute;
+  background-color: currentColor;
+}
+
+.reg-corner::before {
+  width: 100%;
+  height: 1px;
+}
+
+.reg-corner::after {
+  width: 1px;
+  height: 100%;
+}
+
+.reg-corner--tl {
+  top: 0;
+  left: 0;
+}
+.reg-corner--tl::before {
+  top: 0;
+  left: 0;
+}
+.reg-corner--tl::after {
+  top: 0;
+  left: 0;
+}
+
+.reg-corner--tr {
+  top: 0;
+  right: 0;
+}
+.reg-corner--tr::before {
+  top: 0;
+  right: 0;
+}
+.reg-corner--tr::after {
+  top: 0;
+  right: 0;
+}
+
+.reg-corner--bl {
+  bottom: 0;
+  left: 0;
+}
+.reg-corner--bl::before {
+  bottom: 0;
+  left: 0;
+}
+.reg-corner--bl::after {
+  bottom: 0;
+  left: 0;
+}
+
+.reg-corner--br {
+  bottom: 0;
+  right: 0;
+}
+.reg-corner--br::before {
+  bottom: 0;
+  right: 0;
+}
+.reg-corner--br::after {
+  bottom: 0;
+  right: 0;
+}
+
+/* Accessibility & Skip Link */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 200;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 10px 16px;
+  font-family: var(--font-ibm-plex-mono), monospace;
+  font-size: 13px;
+  font-weight: 600;
+  transition: top 120ms ease;
+}
+
+.skip-link:focus-visible {
+  top: 12px;
+  outline: 2px solid var(--signal-red);
+  outline-offset: 2px;
+}
+
+/* Global accessible focus ring */
+:where(a, button, [tabindex]):focus-visible {
+  outline: 2px solid var(--signal-red);
+  outline-offset: 3px;
+}
+
+/* Respect forced colors */
+@media (forced-colors: active) {
+  :where(a, button, [tabindex]):focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+/* Main landmark fills space */
+.page-main {
+  flex: 1 0 auto;
+  width: 100%;
+  background-color: var(--paper);
+}
+
+/* Reduced motion safety net */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* ==========================================================================
+   Mobile UI fixes: touch targets, typography minimums, layout safety
+   320–430px
+   ========================================================================== */
+
+/* 1. Touch targets: 44px minimum for interactive elements on mobile */
+@media (max-width: 809.98px) {
+  .ruri-mobile-drawer__link,
+  .ruri-menu-toggle,
+  .detail-back,
+  .detail-repo-link,
+  .ruri-nav-item {
+    min-height: 44px;
+  }
+
+  /* Ensure CTA buttons and underline links have adequate tap area */
+  .underline-link,
+  .hero-cta,
+  .editorial-btn {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+/* 2. Minimum font sizes */
+@media (max-width: 809.98px) {
+  .section-label {
+    font-size: 12px;
+  }
+
+  .body-copy {
+    font-size: 15px;
+  }
+}
+
+/* 9. No horizontal overflow — block everything from causing sidescroll */
+html,
+body {
+  max-width: 100%;
+}
+
+@media (max-width: 809.98px) {
+  .home-page,
+  .about-page,
+  .contact-page,
+  .work-page,
+  .detail-page {
+    overflow-x: hidden;
+  }
+}
