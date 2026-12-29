@@ -37,7 +37,15 @@ export function ContactEmailButton() {
       return;
     }
     setError('');
-    window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+    const isMobile =
+      /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+      window.matchMedia('(pointer: coarse)').matches;
+
+    if (isMobile) {
+      window.location.href = mailtoUrl;
+    } else {
+      window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+    }
   }
 
   async function handleCopyEmail() {

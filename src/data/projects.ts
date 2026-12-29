@@ -6,7 +6,7 @@ export const SITE = {
   location: 'Bandung, Indonesia',
   status: 'Open to work & internship',
   year: '2026',
-  domain: 'https://rasyidiraya.wuaze.com',
+  domain: 'https://raya-arsnxx.vercel.app',
   email: 'rasyidiraya2007@gmail.com',
   whatsappDisplay: '+62 895-3898-29222',
   whatsappHref: 'https://wa.me/62895389829222',
