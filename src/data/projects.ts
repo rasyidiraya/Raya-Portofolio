@@ -434,4 +434,8 @@ export const SOCIAL_LINKS = [
     label: 'LINKEDIN',
     href: 'https://www.linkedin.com/in/rasyidi-raya-97ba2a374',
   },
+  {
+    label: 'INSTAGRAM',
+    href: 'https://www.instagram.com/rasyidi_raya/',
+  },
 ];
