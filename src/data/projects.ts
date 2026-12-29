@@ -60,6 +60,7 @@ export interface Project {
   services: string;
   stack: string[];
   repoUrl?: string;
+  liveUrl?: string;
   statusNote: string;
   layout: 'portrait' | 'panoramic';
   useShutter: boolean;
@@ -166,23 +167,24 @@ export const PROJECTS: Project[] = [
         tags: ['MySQL', '5 Roles', 'Chart.js'],
       },
     ],
-    nextSlug: 'angkasembilan-coffee',
+    nextSlug: 'coffee-shop-website',
   },
   {
-    slug: 'angkasembilan-coffee',
+    slug: 'coffee-shop-website',
     index: '03',
     category: 'UMKM Demo',
     year: '2026',
-    title: 'ANGKASEMBILAN COFFEE',
-    statusLabel: 'WEB DEMO · NAXTIT',
+    title: 'COFFEE SHOP WEBSITE',
+    statusLabel: 'LIVE DEMO · NAXTIT',
     summary:
-      'Website demo coffee shop dengan menu digital, galeri, dan tampilan responsif.',
+      'Website demo kedai kopi dengan menu digital, galeri, halaman profil, dan tampilan responsif.',
     overview:
-      'Dibuat sebagai website demo di NaxtIT untuk memperlihatkan bagaimana kedai kopi bisa menampilkan menu digital, suasana tempat lewat galeri, serta informasi kontak dengan tampilan responsif yang nyaman dibuka dari ponsel maupun desktop.',
+      'Dibuat sebagai website demo di NaxtIT untuk memperlihatkan bagaimana kedai kopi dapat menampilkan menu digital, suasana tempat lewat galeri, serta informasi kontak dengan tampilan responsif yang nyaman dibuka dari ponsel maupun desktop.',
     role: 'Web Developer (Part-Time) · NaxtIT',
     services: 'Demo Website, Digital Menu, Gallery, Responsive UI',
     stack: ['HTML', 'CSS', 'JavaScript', 'Responsive UI'],
-    statusNote: 'Website demo internal NaxtIT · Repositori privat',
+    liveUrl: 'https://coffeshopwebsite.infinityfreeapp.com/about',
+    statusNote: 'Live demo tersedia · Repositori privat',
     layout: 'portrait',
     useShutter: true,
     plateTheme: 'red',
@@ -205,23 +207,24 @@ export const PROJECTS: Project[] = [
         tags: ['Gallery Layout', 'Responsive UI'],
       },
     ],
-    nextSlug: 'zulfa-bouquet',
+    nextSlug: 'flower-bouquet-website',
   },
   {
-    slug: 'zulfa-bouquet',
+    slug: 'flower-bouquet-website',
     index: '04',
     category: 'UMKM Demo',
     year: '2026',
-    title: 'ZULFA BOUQUET',
-    statusLabel: 'OUTREACH DEMO',
+    title: 'FLOWER BOUQUET WEBSITE',
+    statusLabel: 'LIVE DEMO · OUTREACH',
     summary:
-      'Website katalog buket bunga untuk mendukung kegiatan outreach di NaxtIT.',
+      'Website katalog buket bunga untuk mendukung kegiatan outreach UMKM di NaxtIT.',
     overview:
       'Katalog produk digital untuk usaha buket bunga yang dirancang agar pengunjung dapat menelusuri varian buket dengan cepat dan langsung menghubungi penjual. Digunakan sebagai contoh website dalam kegiatan outreach tim NaxtIT.',
     role: 'Web Developer (Part-Time) · NaxtIT',
     services: 'Product Catalog, UMKM Outreach Demo, Responsive Web',
     stack: ['HTML', 'CSS', 'JavaScript', 'Product Catalog'],
-    statusNote: 'Website demo outreach · Repositori privat',
+    liveUrl: 'https://buketbungawebsite.wuaze.com/',
+    statusNote: 'Live demo tersedia · Repositori privat',
     layout: 'panoramic',
     useShutter: false,
     plateTheme: 'ink',
@@ -244,15 +247,15 @@ export const PROJECTS: Project[] = [
         tags: ['Mobile-First', 'Direct Contact'],
       },
     ],
-    nextSlug: 'kiyowash-laundry',
+    nextSlug: 'laundry-service-website',
   },
   {
-    slug: 'kiyowash-laundry',
+    slug: 'laundry-service-website',
     index: '05',
     category: 'UMKM Demo',
     year: '2026',
-    title: 'KIYOWASH LAUNDRY',
-    statusLabel: 'WEB DEMO · NAXTIT',
+    title: 'LAUNDRY SERVICE WEBSITE',
+    statusLabel: 'LIVE DEMO · NAXTIT',
     summary:
       'Website company profile layanan laundry dengan paket layanan, FAQ, dan layout mobile-first.',
     overview:
@@ -260,7 +263,8 @@ export const PROJECTS: Project[] = [
     role: 'Web Developer (Part-Time) · NaxtIT',
     services: 'Company Profile, Service Packages, FAQ, Mobile-First UI',
     stack: ['HTML', 'CSS', 'JavaScript', 'Mobile-First'],
-    statusNote: 'Website demo internal NaxtIT · Repositori privat',
+    liveUrl: 'https://laundry.wuaze.com/',
+    statusNote: 'Live demo tersedia · Repositori privat',
     layout: 'portrait',
     useShutter: true,
     plateTheme: 'paper',
@@ -279,23 +283,37 @@ export const PROJECTS: Project[] = [
   },
 ];
 
-export const ADDITIONAL_PROJECTS = [
+export const ADDITIONAL_PROJECTS: {
+  index: string;
+  title: string;
+  category: string;
+  status: string;
+  image?: string;
+  liveUrl?: string;
+}[] = [
   {
     index: '06',
-    title: 'Rumah Bagus Craft',
+    title: 'Fashion Store Website',
+    category: 'UMKM Demo · Web',
+    status: 'LIVE DEMO',
+    liveUrl: 'https://fashionwebsite.wuaze.com/',
+  },
+  {
+    index: '07',
+    title: 'Craft Store Website',
     category: 'Laravel · Web',
     status: 'ARCHIVE',
     image: '/images/rasyidi/projects/proj-rumahbagus.webp',
   },
   {
-    index: '07',
-    title: "D'Bloom Florist",
+    index: '08',
+    title: 'Florist Catalog Website',
     category: 'CodeIgniter 4 · Web',
     status: 'ARCHIVE',
     image: '/images/rasyidi/projects/proj-dbloom.webp',
   },
   {
-    index: '08',
+    index: '09',
     title: 'PlusMinus Tracker',
     category: 'React Native & Expo · Mobile',
     status: 'ARCHIVE',

@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import { ADDITIONAL_PROJECTS, PROJECTS, SITE } from '@/data/projects';
+import { ArrowUpRight } from '@/components/Icons';
 import { ProjectCard } from '@/components/ProjectCard';
 import { Reveal } from '@/components/motion';
 
@@ -77,9 +78,21 @@ export default function WorkPage() {
                   <h3 className="heading-item">{item.title}</h3>
                   <p className="section-label">{item.category}</p>
                 </div>
-                <span className="archive-row__status font-mono">
-                  {item.status}
-                </span>
+                {item.liveUrl ? (
+                  <a
+                    href={item.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="detail-repo-link font-mono"
+                  >
+                    <span>OPEN DEMO</span>
+                    <ArrowUpRight size={14} strokeWidth={2.2} />
+                  </a>
+                ) : (
+                  <span className="archive-row__status font-mono">
+                    {item.status}
+                  </span>
+                )}
               </div>
             ))}
           </div>

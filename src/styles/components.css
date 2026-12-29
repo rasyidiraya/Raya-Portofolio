@@ -408,6 +408,12 @@
   padding-bottom: 2px;
 }
 
+@media (max-width: 809.98px) {
+  .ruri-underline-link {
+    min-height: 40px;
+  }
+}
+
 .ruri-underline-link:focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 4px;

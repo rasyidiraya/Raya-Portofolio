@@ -142,6 +142,20 @@ export default async function ProjectDetailPage({
                   <p className="section-label">STATUS</p>
                   <p className="body-copy">{project.statusNote}</p>
                 </div>
+                {project.liveUrl && (
+                  <div className="detail-spec-row">
+                    <p className="section-label">LIVE DEMO</p>
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="detail-repo-link font-mono"
+                    >
+                      <span>OPEN LIVE DEMO</span>
+                      <ArrowUpRight size={14} strokeWidth={2.2} />
+                    </a>
+                  </div>
+                )}
                 {project.repoUrl && (
                   <div className="detail-spec-row">
                     <p className="section-label">REPOSITORY</p>

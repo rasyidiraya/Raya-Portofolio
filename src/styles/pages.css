@@ -352,7 +352,7 @@
   }
 
   .home-selected-list > .home-selected-card {
-    flex: 0 0 84%;
+    flex: 0 0 clamp(260px, 82%, 420px);
     min-width: 0;
     scroll-snap-align: start;
     scroll-snap-stop: always;
@@ -2897,9 +2897,11 @@
   }
   .hero-optical-field::before {
     inset: auto;
-    width: 72%;
+    width: auto;
+    height: 82%;
+    max-width: 82%;
     aspect-ratio: 1;
-    top: 48%;
+    top: 46%;
     left: 50%;
     transform: translate(-50%, -50%);
   }
@@ -2926,6 +2928,7 @@
   }
   .hero-actions .ruri-hero-cta {
     width: 100%;
+    max-width: 360px;
     justify-content: space-between;
   }
   .hero-actions .ruri-hero-cta__body {
@@ -3033,6 +3036,14 @@
   letter-spacing: 0.06em;
   text-transform: uppercase;
   transition: background-color 180ms var(--ease-editorial), color 180ms var(--ease-editorial);
+}
+@media (max-width: 809.98px) {
+  .contact-card__copy-btn,
+  .detail-back {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+  }
 }
 .contact-card__copy-btn:hover,
 .contact-card__copy-btn:focus-visible {
