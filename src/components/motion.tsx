@@ -89,7 +89,7 @@ export function Reveal({
     return (
       <motion.div
         className={className}
-        style={style}
+        style={{ willChange: 'transform, opacity', ...style }}
         initial={shouldReduce ? false : { y: offsetY, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration, ease: EDITORIAL_EASE }}
@@ -102,10 +102,10 @@ export function Reveal({
   return (
     <motion.div
       className={className}
-      style={style}
+      style={{ willChange: 'transform, opacity', ...style }}
       initial={shouldReduce ? false : { y: offsetY, opacity: 0 }}
       whileInView={{ y: 0, opacity: 1 }}
-      viewport={{ once: true, amount: 0.1 }}
+      viewport={{ once: true, amount: 'some', margin: '0px 0px -32px 0px' }}
       transition={{ duration, ease: EDITORIAL_EASE }}
     >
       {children}

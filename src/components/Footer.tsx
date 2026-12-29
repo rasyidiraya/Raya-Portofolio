@@ -83,7 +83,7 @@ export function Footer() {
                 className="ruri-footer__period-dot"
                 initial={shouldReduce ? false : { y: -14, opacity: 0.18 }}
                 whileInView={{ y: 0, opacity: 1 }}
-                viewport={{ once: true, amount: 0.1 }}
+                viewport={{ once: true, amount: 'some' }}
                 transition={
                   shouldReduce
                     ? { duration: 0 }
