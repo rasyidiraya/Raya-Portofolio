@@ -94,11 +94,14 @@ export default function AboutPage() {
           </div>
 
           <div className="about-section__heading">
-            <Reveal preset="title">
-              <h2 className="heading-display">
-                WHAT I WORK ON<span className="ruri-footer__accent">.</span>
-              </h2>
-            </Reveal>
+            <SplitReveal
+              as="h2"
+              className="heading-display"
+              accentDot
+              stagger={0.06}
+            >
+              WHAT I WORK ON.
+            </SplitReveal>
           </div>
 
           <div className="practice-list">

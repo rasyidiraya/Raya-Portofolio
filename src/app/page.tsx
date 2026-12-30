@@ -4,6 +4,7 @@ import { HeroCta, UnderlineLink } from '@/components/Controls';
 import { HomeWorkCard } from '@/components/HomeWorkCard';
 import { SplitReveal } from '@/components/SplitReveal';
 import { AnimatedRule } from '@/components/AnimatedRule';
+import { ParallaxFrame } from '@/components/ParallaxFrame';
 import { MountRise, Reveal } from '@/components/motion';
 
 export const metadata: Metadata = {
@@ -104,13 +105,17 @@ export default function HomePage() {
                 mobileMs={520}
                 className="hero-subject"
               >
-                <img
-                  src="/images/rasyidi/profile/hero-rasyid.webp"
-                  alt={`Portrait of ${SITE.fullName}`}
-                  width={767}
-                  height={1024}
-                  className="hero-subject__img"
-                />
+                <ParallaxFrame offset={16} className="hero-subject__parallax">
+                  <img
+                    src="/images/rasyidi/profile/hero-rasyid.webp"
+                    alt={`Portrait of ${SITE.fullName}`}
+                    width={767}
+                    height={1024}
+                    fetchPriority="high"
+                    decoding="async"
+                    className="hero-subject__img"
+                  />
+                </ParallaxFrame>
               </MountRise>
             </div>
           </div>

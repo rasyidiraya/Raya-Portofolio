@@ -1,8 +1,11 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import { ADDITIONAL_PROJECTS, PROJECTS, SITE } from '@/data/projects';
-import { ArrowUpRight } from '@/components/Icons';
+import Link from 'next/link';
+import { ARCHIVE_PROJECTS, FEATURED_PROJECTS, SITE } from '@/data/projects';
+import { AnimatedRule } from '@/components/AnimatedRule';
 import { ProjectCard } from '@/components/ProjectCard';
+import { UnderlineLink } from '@/components/Controls';
+import { SplitReveal } from '@/components/SplitReveal';
 import { Reveal } from '@/components/motion';
 
 export const metadata: Metadata = {
@@ -14,19 +17,23 @@ export const metadata: Metadata = {
 export default function WorkPage() {
   return (
     <div className="work-page">
-      {/* 01: Introduction / Catalog Title */}
+      {/* Introduction / Catalog Title */}
       <section className="work-intro">
         <div className="container">
-          <p className="section-label">[ 01 ] / INTRODUCTION</p>
-          <div className="section-rule work-intro__rule" aria-hidden="true" />
+          <div className="home-section__header">
+            <p className="section-label">INTRODUCTION</p>
+            <AnimatedRule />
+          </div>
           <div className="work-intro__body">
-            <Reveal preset="workTitle" immediate>
-              <h1 className="work-intro__title">
-                THE WORK
-                <br />
-                ARCHIVE<span className="ruri-footer__accent">.</span>
-              </h1>
-            </Reveal>
+            <SplitReveal
+              as="h1"
+              className="work-intro__title"
+              immediate
+              accentDot
+              stagger={0.07}
+            >
+              THE WORK ARCHIVE.
+            </SplitReveal>
             <Reveal preset="copy" immediate>
               <p className="body-copy body-copy--muted work-intro__desc">
                 Proyek utama Laravel MVC dan website demo UMKM dari pengalaman
@@ -37,62 +44,64 @@ export default function WorkPage() {
         </div>
       </section>
 
-      {/* 02: Main Projects (5) */}
+      {/* Selected Projects (01-05) */}
       <section className="work-catalog">
         <div className="container">
           <div className="home-section__header">
-            <p className="section-label">[ 02 ] / SELECTED PROJECTS (01—05)</p>
-            <div className="section-rule" aria-hidden="true" />
+            <p className="section-label">SELECTED PROJECTS</p>
+            <AnimatedRule />
           </div>
 
           <div className="work-list">
-            {PROJECTS.map((project) => (
+            {FEATURED_PROJECTS.map((project) => (
               <ProjectCard key={project.slug} project={project} />
             ))}
           </div>
         </div>
       </section>
 
-      {/* 03: Additional Projects */}
+      {/* Archive Notes (06-09) — every row opens its full detail page */}
       <section id="archive" className="home-section work-archive-anchor">
         <div className="container">
           <div className="home-section__header">
-            <p className="section-label">[ 03 ] / ARCHIVE NOTES</p>
-            <div className="section-rule" aria-hidden="true" />
+            <p className="section-label">ARCHIVE NOTES</p>
+            <AnimatedRule />
           </div>
 
           <div className="archive-list">
-            {ADDITIONAL_PROJECTS.map((item) => (
-              <div key={item.index} className="archive-row archive-row--with-thumb">
+            {ARCHIVE_PROJECTS.map((item) => (
+              <div
+                key={item.slug}
+                className={`archive-row${item.coverImage ? ' archive-row--with-thumb' : ''}`}
+              >
                 <span className="archive-row__index font-mono">{item.index}</span>
-                {item.image && (
-                  <div className="archive-row__thumb">
+                {item.coverImage && (
+                  <Link
+                    href={`/work/${item.slug}`}
+                    className="archive-row__thumb"
+                    aria-label={`Lihat proyek ${item.title}`}
+                  >
                     <img
-                      src={item.image}
+                      src={item.coverImage}
                       alt={`Preview ${item.title}`}
+                      loading="lazy"
+                      decoding="async"
                       className="archive-row__thumb-img"
                     />
-                  </div>
+                  </Link>
                 )}
                 <div className="archive-row__main">
-                  <h3 className="heading-item">{item.title}</h3>
-                  <p className="section-label">{item.category}</p>
+                  <h3 className="heading-item">
+                    <Link href={`/work/${item.slug}`}>{item.title}</Link>
+                  </h3>
+                  <p className="section-label">
+                    {item.category} · {item.year}
+                  </p>
                 </div>
-                {item.liveUrl ? (
-                  <a
-                    href={item.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="detail-repo-link font-mono"
-                  >
-                    <span>OPEN DEMO</span>
-                    <ArrowUpRight size={14} strokeWidth={2.2} />
-                  </a>
-                ) : (
-                  <span className="archive-row__status font-mono">
-                    {item.status}
-                  </span>
-                )}
+                <UnderlineLink
+                  href={`/work/${item.slug}`}
+                  label="VIEW PROJECT"
+                />
               </div>
             ))}
           </div>

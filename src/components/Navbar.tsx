@@ -4,15 +4,16 @@ import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion, useReducedMotion } from 'motion/react';
-import { ArrowRight, ArrowUpRight, CloseIcon, PlusIcon } from './Icons';
+import { CloseIcon, GridIcon, MailIcon, PlusIcon, UserIcon } from './Icons';
+import { ScrollProgress } from './ScrollProgress';
 import { WIPE_SPRING } from './motion';
 import { SITE } from '@/data/projects';
 
 const NAV_ITEMS = [
-  { href: '/work', label: 'WORK', arrow: 'up-right' as const },
-  { href: '/about', label: 'ABOUT', arrow: 'right' as const },
-  { href: '/contact', label: 'CONTACT', arrow: 'right' as const },
-];
+  { href: '/about', label: 'ABOUT', Icon: UserIcon },
+  { href: '/work', label: 'WORK', Icon: GridIcon },
+  { href: '/contact', label: 'CONTACT', Icon: MailIcon },
+] as const;
 
 export function Navbar() {
   const pathname = usePathname();
@@ -85,11 +86,7 @@ export function Navbar() {
                 <span className="ruri-nav-item__layer ruri-nav-item__layer--ink">
                   <span className="ruri-nav-item__meta">
                     <span className="ruri-nav-item__arrow">
-                      {item.arrow === 'up-right' ? (
-                        <ArrowUpRight size={12} strokeWidth={2.2} />
-                      ) : (
-                        <ArrowRight size={12} strokeWidth={2.2} />
-                      )}
+                      <item.Icon size={14} strokeWidth={1.8} />
                     </span>
                   </span>
                   <span className="ruri-nav-item__label">{item.label}</span>
@@ -109,11 +106,7 @@ export function Navbar() {
                   <span className="ruri-nav-item__layer ruri-nav-item__layer--paper">
                     <span className="ruri-nav-item__meta">
                       <span className="ruri-nav-item__arrow">
-                        {item.arrow === 'up-right' ? (
-                          <ArrowUpRight size={12} strokeWidth={2.2} />
-                        ) : (
-                          <ArrowRight size={12} strokeWidth={2.2} />
-                        )}
+                        <item.Icon size={14} strokeWidth={1.8} />
                       </span>
                     </span>
                     <span className="ruri-nav-item__label">{item.label}</span>
@@ -171,7 +164,7 @@ export function Navbar() {
                   >
                     <span className="ruri-mobile-drawer__label">{item.label}</span>
                     <span className="ruri-mobile-drawer__arrow" aria-hidden="true">
-                      <ArrowUpRight size={20} strokeWidth={2.1} />
+                      <item.Icon size={18} strokeWidth={1.8} />
                     </span>
                   </Link>
                 </li>
@@ -180,6 +173,7 @@ export function Navbar() {
           </ul>
         </div>
       </nav>
+      <ScrollProgress />
     </header>
   );
 }

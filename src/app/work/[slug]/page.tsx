@@ -5,6 +5,7 @@ import { getProjectBySlug, PROJECTS, SITE } from '@/data/projects';
 import { ArrowLeft, ArrowUpRight } from '@/components/Icons';
 import { NextProjectCard } from '@/components/NextProjectCard';
 import { ProjectCoverPlate } from '@/components/ProjectCoverPlate';
+import { SplitReveal } from '@/components/SplitReveal';
 import { Reveal } from '@/components/motion';
 
 export function generateStaticParams() {
@@ -68,9 +69,14 @@ export default async function ProjectDetailPage({
                 <span>{project.year}</span>
               </div>
 
-              <Reveal preset="title" immediate>
-                <h1 className="heading-display detail-title">{project.title}</h1>
-              </Reveal>
+              <SplitReveal
+                as="h1"
+                className="heading-display detail-title"
+                immediate
+                stagger={0.06}
+              >
+                {project.title}
+              </SplitReveal>
             </div>
 
             <Reveal preset="copy" immediate className="detail-summary-wrap">
@@ -115,11 +121,14 @@ export default async function ProjectDetailPage({
 
           <div className="detail-overview-grid">
             <div className="detail-overview-lead">
-              <Reveal preset="title">
-                <h2 className="heading-display">
-                  THE IDEA<span className="ruri-footer__accent">.</span>
-                </h2>
-              </Reveal>
+              <SplitReveal
+                as="h2"
+                className="heading-display"
+                accentDot
+                stagger={0.07}
+              >
+                THE IDEA.
+              </SplitReveal>
             </div>
 
             <div className="detail-overview-body">
@@ -240,11 +249,14 @@ export default async function ProjectDetailPage({
             </div>
 
             <div className="detail-gallery-heading">
-              <Reveal preset="title">
-                <h2 className="heading-display">
-                  A CLOSER LOOK<span className="ruri-footer__accent">.</span>
-                </h2>
-              </Reveal>
+              <SplitReveal
+                as="h2"
+                className="heading-display"
+                accentDot
+                stagger={0.065}
+              >
+                A CLOSER LOOK.
+              </SplitReveal>
             </div>
 
             <div className="detail-gallery">

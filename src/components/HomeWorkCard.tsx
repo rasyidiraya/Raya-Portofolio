@@ -49,6 +49,8 @@ export function HomeWorkCard({
                   <img
                     src={project.coverImage}
                     alt={`Preview proyek ${project.title}`}
+                    loading="lazy"
+                    decoding="async"
                     className="home-more-card__img project-shot-img"
                   />
                 ) : (
@@ -149,6 +151,8 @@ export function HomeWorkCard({
                 <img
                   src={project.coverImage}
                   alt={`Preview proyek ${project.title}`}
+                  loading="lazy"
+                  decoding="async"
                   className="home-selected-card__img project-shot-img"
                 />
               ) : (

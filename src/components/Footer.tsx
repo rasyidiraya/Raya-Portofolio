@@ -4,6 +4,7 @@ import React from 'react';
 import { usePathname } from 'next/navigation';
 import { motion, useReducedMotion } from 'motion/react';
 import { HeroCta, UnderlineLink } from './Controls';
+import { SplitReveal } from './SplitReveal';
 import { EDITORIAL_EASE, Reveal } from './motion';
 import { PROJECTS, SITE } from '@/data/projects';
 
@@ -27,20 +28,21 @@ export function Footer() {
       <div className="container ruri-footer__top">
         {showInquiry ? (
           <>
-            <p className="section-label section-label--accent ruri-footer__kicker">
+            <p className="section-label ruri-footer__kicker">
               GET IN TOUCH
             </p>
             <div className="ruri-footer__rule" aria-hidden="true" />
 
             <div className="ruri-footer__grid">
               <div className="ruri-footer__headline-col">
-                <Reveal preset="title">
-                  <h2 className="ruri-footer__heading">
-                    ONE MORE
-                    <br />
-                    THING.
-                  </h2>
-                </Reveal>
+                <SplitReveal
+                  as="h2"
+                  className="ruri-footer__heading"
+                  accentDot
+                  stagger={0.07}
+                >
+                  ONE MORE THING.
+                </SplitReveal>
               </div>
 
               <div className="ruri-footer__inquiry">
@@ -61,13 +63,13 @@ export function Footer() {
         )}
 
         <div className="ruri-footer__explore">
-          <p className="section-label section-label--accent">
-            {showInquiry ? `EXPLORE ${SITE.brand}` : 'SITE INDEX / 00—03'}
+          <p className="section-label">
+            EXPLORE {SITE.brand}
           </p>
           <nav className="ruri-footer__links" aria-label="Footer navigation">
-            {!showInquiry && <UnderlineLink href="/" label="Home" />}
-            <UnderlineLink href="/work" label="Work" />
+            <UnderlineLink href="/" label="Home" />
             <UnderlineLink href="/about" label="About" />
+            <UnderlineLink href="/work" label="Work" />
             <UnderlineLink href="/contact" label="Contact" />
           </nav>
         </div>

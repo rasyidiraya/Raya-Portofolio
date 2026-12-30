@@ -6,7 +6,8 @@ import { motion, useReducedMotion } from 'motion/react';
 import { Project } from '@/data/projects';
 import { DiagonalArrow, UnderlineLink } from './Controls';
 import { ProjectCoverPlate } from './ProjectCoverPlate';
-import { Reveal } from './motion';
+import { SplitReveal } from './SplitReveal';
+import { EDITORIAL_EASE, Reveal } from './motion';
 
 interface ProjectCardProps {
   project: Project;
@@ -38,11 +39,23 @@ export function ProjectCard({ project }: ProjectCardProps) {
           onBlur={() => setEngaged(false)}
           aria-label={`Buka studi kasus ${project.title}`}
         >
-          <div className="work-entry__img">
+          <motion.div
+            className="work-entry__img"
+            initial={shouldReduce ? false : { clipPath: 'inset(8% 0% 0% 0%)' }}
+            whileInView={{ clipPath: 'inset(0% 0% 0% 0%)' }}
+            viewport={{ once: true, amount: 'some' }}
+            transition={
+              shouldReduce
+                ? { duration: 0 }
+                : { duration: 0.62, ease: EDITORIAL_EASE }
+            }
+          >
             {project.coverImage ? (
               <img
                 src={project.coverImage}
                 alt={`Preview proyek ${project.title}`}
+                loading={Number(project.index) <= 2 ? 'eager' : 'lazy'}
+                decoding="async"
                 className="project-shot-img"
               />
             ) : (
@@ -57,7 +70,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
                 variant={isPortrait ? 'portrait' : 'project'}
               />
             )}
-          </div>
+          </motion.div>
 
           {project.useShutter && (
             <span className="work-entry__shutter" aria-hidden="true" />
@@ -93,20 +106,20 @@ export function ProjectCard({ project }: ProjectCardProps) {
           <span>{project.year}</span>
         </div>
 
-        <Reveal preset="title">
-          <h2 className="work-entry__title">
-            <Link
-              href={`/work/${project.slug}`}
-              className="work-entry__title-link"
-              onMouseEnter={() => setEngaged(true)}
-              onMouseLeave={() => setEngaged(false)}
-              onFocus={() => setEngaged(true)}
-              onBlur={() => setEngaged(false)}
-            >
+        <h2 className="work-entry__title">
+          <Link
+            href={`/work/${project.slug}`}
+            className="work-entry__title-link"
+            onMouseEnter={() => setEngaged(true)}
+            onMouseLeave={() => setEngaged(false)}
+            onFocus={() => setEngaged(true)}
+            onBlur={() => setEngaged(false)}
+          >
+            <SplitReveal as="span" stagger={0.055}>
               {project.title}
-            </Link>
-          </h2>
-        </Reveal>
+            </SplitReveal>
+          </Link>
+        </h2>
 
         <Reveal preset="copy">
           <p className="body-copy work-entry__summary">{project.summary}</p>

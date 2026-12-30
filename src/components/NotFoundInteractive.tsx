@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { HeroCta, UnderlineLink } from './Controls';
+import { SplitReveal } from './SplitReveal';
 import { EDITORIAL_EASE, Reveal, useCanHover } from './motion';
 
 export function NotFoundInteractive() {
@@ -79,14 +80,16 @@ export function NotFoundInteractive() {
         </Reveal>
 
         <div className="notfound-copy">
-          <p className="section-label section-label--accent">[ 404 ] / SIGNAL LOST</p>
-          <Reveal preset="title" immediate>
-            <h1 className="notfound-heading">
-              LOST
-              <br />
-              SIGNAL<span className="ruri-footer__accent">.</span>
-            </h1>
-          </Reveal>
+          <p className="section-label section-label--accent">404 · SIGNAL LOST</p>
+          <SplitReveal
+            as="h1"
+            className="notfound-heading"
+            immediate
+            accentDot
+            stagger={0.08}
+          >
+            LOST SIGNAL.
+          </SplitReveal>
           <Reveal preset="copy" immediate>
             <p className="body-copy body-copy--muted notfound-desc">
               Halaman yang kamu cari sudah dipindahkan atau tidak tersedia.

@@ -6,6 +6,7 @@ import { motion, useReducedMotion } from 'motion/react';
 import { Project } from '@/data/projects';
 import { DiagonalArrow } from './Controls';
 import { ProjectCoverPlate } from './ProjectCoverPlate';
+import { SplitReveal } from './SplitReveal';
 import { Reveal, WIPE_SPRING } from './motion';
 
 interface NextProjectCardProps {
@@ -28,7 +29,9 @@ export function NextProjectCard({ nextProject }: NextProjectCardProps) {
       >
         <div className="detail-next__text">
           <p className="section-label">RETURN TO ARCHIVE</p>
-          <h2 className="heading-display detail-next__title">ALL PROJECTS</h2>
+          <SplitReveal as="h2" className="heading-display detail-next__title" stagger={0.07}>
+            ALL PROJECTS
+          </SplitReveal>
         </div>
         <span className="detail-next__arrow-tile" aria-hidden="true">
           <DiagonalArrow active={engaged} size={28} />
@@ -50,11 +53,9 @@ export function NextProjectCard({ nextProject }: NextProjectCardProps) {
         <p className="section-label">
           NEXT PROJECT · {nextProject.index} / {nextProject.category}
         </p>
-        <Reveal preset="title">
-          <h2 className="heading-display detail-next__title">
-            {nextProject.title}
-          </h2>
-        </Reveal>
+        <SplitReveal as="h2" className="heading-display detail-next__title" stagger={0.06}>
+          {nextProject.title}
+        </SplitReveal>
         <span className="detail-next__cta font-mono">
           <span>OPEN CASE STUDY</span>
           <span className="detail-next__arrow-inline" aria-hidden="true">
@@ -77,6 +78,8 @@ export function NextProjectCard({ nextProject }: NextProjectCardProps) {
               <img
                 src={nextProject.coverImage}
                 alt={`Preview proyek ${nextProject.title}`}
+                loading="lazy"
+                decoding="async"
                 className="project-shot-img"
               />
             ) : (

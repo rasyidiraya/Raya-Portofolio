@@ -6,6 +6,8 @@ import {
 } from '@/components/ContactInteractive';
 import { ArrowUpRight } from '@/components/Icons';
 import { AnimatedRule } from '@/components/AnimatedRule';
+import { SplitReveal } from '@/components/SplitReveal';
+import { ParallaxFrame } from '@/components/ParallaxFrame';
 import { MountRise, Reveal } from '@/components/motion';
 
 export const metadata: Metadata = {
@@ -28,13 +30,15 @@ export default function ContactPage() {
 
           <div className="contact-grid">
             <div className="contact-copy">
-              <Reveal preset="title" immediate>
-                <h1 className="heading-display contact-heading">
-                  GET IN
-                  <br />
-                  TOUCH<span className="ruri-footer__accent">.</span>
-                </h1>
-              </Reveal>
+              <SplitReveal
+                as="h1"
+                className="heading-display contact-heading"
+                immediate
+                accentDot
+                stagger={0.07}
+              >
+                GET IN TOUCH.
+              </SplitReveal>
               <Reveal preset="copy" immediate>
                 <p className="body-copy body-copy--muted contact-desc">
                   Tertarik dengan latar belakang atau proyek yang pernah saya
@@ -57,14 +61,16 @@ export default function ContactPage() {
               </MountRise>
 
               <Reveal preset="visual" immediate className="postal-artwork__img-wrap">
-                <img
-                  src="/images/contact-exchange.webp"
-                  alt="Ilustrasi dua tangan bertukar amplop surat"
-                  width={1536}
-                  height={1024}
-                  loading="lazy"
-                  className="postal-artwork__img"
-                />
+                <ParallaxFrame offset={14} className="postal-artwork__parallax">
+                  <img
+                    src="/images/contact-exchange.webp"
+                    alt="Ilustrasi dua tangan bertukar amplop surat"
+                    width={1536}
+                    height={1024}
+                    loading="lazy"
+                    className="postal-artwork__img"
+                  />
+                </ParallaxFrame>
               </Reveal>
 
               <MountRise

@@ -105,7 +105,7 @@ export const PROJECTS: Project[] = [
     repoUrl: 'https://github.com/rasyidiraya/-lab-hci-unpad',
     statusNote: 'Kode sumber tersedia di GitHub — belum ada live demo publik',
     layout: 'panoramic',
-    useShutter: true,
+    useShutter: false,
     plateTheme: 'ink',
     coverImage: '/images/rasyidi/projects/lab-hci-showcase.jpg',
     heroImage: '/images/rasyidi/projects/lab-hci-showcase.jpg',
@@ -185,8 +185,8 @@ export const PROJECTS: Project[] = [
     stack: ['HTML', 'CSS', 'JavaScript', 'Responsive UI'],
     liveUrl: 'https://coffeshopwebsite.infinityfreeapp.com/about',
     statusNote: 'Live demo tersedia · Repositori privat',
-    layout: 'portrait',
-    useShutter: true,
+    layout: 'panoramic',
+    useShutter: false,
     plateTheme: 'red',
     coverImage: '/images/rasyidi/projects/proj-angka9.webp',
     heroImage: '/images/rasyidi/projects/proj-angka9.webp',
@@ -265,8 +265,8 @@ export const PROJECTS: Project[] = [
     stack: ['HTML', 'CSS', 'JavaScript', 'Mobile-First'],
     liveUrl: 'https://laundry.wuaze.com/',
     statusNote: 'Live demo tersedia · Repositori privat',
-    layout: 'portrait',
-    useShutter: true,
+    layout: 'panoramic',
+    useShutter: false,
     plateTheme: 'paper',
     coverImage: '/images/rasyidi/projects/proj-kiyowash.webp',
     heroImage: '/images/rasyidi/projects/proj-kiyowash.webp',
@@ -279,47 +279,103 @@ export const PROJECTS: Project[] = [
         tags: ['FAQ Section', 'Mobile-First'],
       },
     ],
+    nextSlug: 'fashion-store-website',
+  },
+  {
+    slug: 'fashion-store-website',
+    index: '06',
+    category: 'UMKM Demo',
+    year: '2026',
+    title: 'FASHION STORE WEBSITE',
+    statusLabel: 'LIVE DEMO · NAXTIT',
+    summary:
+      'Website demo toko fashion untuk menampilkan katalog produk, kategori pakaian, dan tampilan responsif.',
+    overview:
+      'Website demo ini dirancang untuk membantu bisnis fashion menampilkan koleksi produk secara rapi di ponsel maupun desktop, dengan navigasi kategori yang jelas dan alur kontak cepat ke penjual.',
+    role: 'Web Developer (Part-Time) · NaxtIT',
+    services: 'UMKM Demo, Product Catalog, Responsive Web',
+    stack: ['HTML', 'CSS', 'JavaScript', 'Responsive UI'],
+    liveUrl: 'https://fashionwebsite.wuaze.com/',
+    statusNote: 'Live demo tersedia · Repositori privat',
+    layout: 'panoramic',
+    useShutter: false,
+    plateTheme: 'ink',
+    gallery: [],
+    nextSlug: 'craft-store-website',
+  },
+  {
+    slug: 'craft-store-website',
+    index: '07',
+    category: 'Laravel',
+    year: '2025',
+    title: 'CRAFT STORE WEBSITE',
+    statusLabel: 'ARCHIVE',
+    summary:
+      'Website katalog dan profil toko kerajinan berbasis Laravel dengan tampilan responsif.',
+    overview:
+      'Arsip proyek web toko kerajinan tangan berbasis Laravel MVC yang menampilkan koleksi produk, detail informasi usaha, serta navigasi yang rapi untuk pengguna desktop maupun mobile.',
+    role: 'Web Developer · Archive Project',
+    services: 'Laravel, PHP, MySQL, Responsive Web',
+    stack: ['Laravel', 'PHP', 'MySQL'],
+    statusNote: 'Proyek arsip — belum ada live demo publik',
+    layout: 'panoramic',
+    useShutter: false,
+    plateTheme: 'paper',
+    coverImage: '/images/rasyidi/projects/proj-rumahbagus.webp',
+    heroImage: '/images/rasyidi/projects/proj-rumahbagus.webp',
+    gallery: [],
+    nextSlug: 'florist-catalog-website',
+  },
+  {
+    slug: 'florist-catalog-website',
+    index: '08',
+    category: 'CodeIgniter 4',
+    year: '2025',
+    title: 'FLORIST CATALOG WEBSITE',
+    statusLabel: 'ARCHIVE',
+    summary:
+      'Website katalog florist berbasis CodeIgniter 4 untuk menampilkan produk rangkaian bunga secara terstruktur.',
+    overview:
+      'Arsip proyek pengembangan web katalog bunga menggunakan arsitektur MVC CodeIgniter 4 dengan pengelolaan daftar produk dan tampilan mobile-friendly.',
+    role: 'Web Developer · Archive Project',
+    services: 'CodeIgniter 4, PHP, MySQL, Product Catalog',
+    stack: ['CodeIgniter 4', 'PHP', 'MySQL'],
+    statusNote: 'Proyek arsip — belum ada live demo publik',
+    layout: 'panoramic',
+    useShutter: false,
+    plateTheme: 'red',
+    coverImage: '/images/rasyidi/projects/proj-dbloom.webp',
+    heroImage: '/images/rasyidi/projects/proj-dbloom.webp',
+    gallery: [],
+    nextSlug: 'plusminus-tracker',
+  },
+  {
+    slug: 'plusminus-tracker',
+    index: '09',
+    category: 'Mobile',
+    year: '2025',
+    title: 'PLUSMINUS TRACKER',
+    statusLabel: 'ARCHIVE',
+    summary:
+      'Aplikasi mobile lintas platform untuk pencatatan pemasukan dan pengeluaran menggunakan React Native (Expo).',
+    overview:
+      'Proyek eksplorasi mobile lintas platform menggunakan React Native (Expo) untuk membangun antarmuka pencatatan keuangan sederhana yang ringan, bersih, dan mudah digunakan di ponsel.',
+    role: 'Mobile Developer · Archive Project',
+    services: 'React Native (Expo), JavaScript, Mobile UI',
+    stack: ['React Native', 'Expo', 'JavaScript'],
+    statusNote: 'Proyek arsip — aplikasi mobile eksplorasi',
+    layout: 'panoramic',
+    useShutter: false,
+    plateTheme: 'ink',
+    coverImage: '/images/rasyidi/projects/proj-plusminus.webp',
+    heroImage: '/images/rasyidi/projects/proj-plusminus.webp',
+    gallery: [],
     nextSlug: null,
   },
 ];
 
-export const ADDITIONAL_PROJECTS: {
-  index: string;
-  title: string;
-  category: string;
-  status: string;
-  image?: string;
-  liveUrl?: string;
-}[] = [
-  {
-    index: '06',
-    title: 'Fashion Store Website',
-    category: 'UMKM Demo · Web',
-    status: 'LIVE DEMO',
-    liveUrl: 'https://fashionwebsite.wuaze.com/',
-  },
-  {
-    index: '07',
-    title: 'Craft Store Website',
-    category: 'Laravel · Web',
-    status: 'ARCHIVE',
-    image: '/images/rasyidi/projects/proj-rumahbagus.webp',
-  },
-  {
-    index: '08',
-    title: 'Florist Catalog Website',
-    category: 'CodeIgniter 4 · Web',
-    status: 'ARCHIVE',
-    image: '/images/rasyidi/projects/proj-dbloom.webp',
-  },
-  {
-    index: '09',
-    title: 'PlusMinus Tracker',
-    category: 'React Native & Expo · Mobile',
-    status: 'ARCHIVE',
-    image: '/images/rasyidi/projects/proj-plusminus.webp',
-  },
-];
+export const FEATURED_PROJECTS = PROJECTS.slice(0, 5);
+export const ARCHIVE_PROJECTS = PROJECTS.slice(5);
 
 export function getProjectBySlug(slug: string): Project | undefined {
   return PROJECTS.find((p) => p.slug === slug);

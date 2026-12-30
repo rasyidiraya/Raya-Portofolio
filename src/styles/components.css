@@ -12,6 +12,18 @@
   border-bottom: 1px solid var(--stroke);
 }
 
+.ruri-scroll-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background-color: var(--signal-red);
+  transform-origin: left center;
+  pointer-events: none;
+  z-index: 2;
+}
+
 .ruri-navbar__inner {
   width: 100%;
   max-width: var(--container-max);
@@ -783,14 +795,14 @@
     background-color: rgba(0, 30, 37, 0.04);
   }
 
-  .mobile-bottom-nav__item.is-active::before {
-    content: '';
+  .mobile-bottom-nav__indicator {
     position: absolute;
     top: -1px;
     left: 0;
     right: 0;
     height: 3px;
     background-color: var(--signal-red);
+    pointer-events: none;
   }
 
   .mobile-bottom-nav__item:focus-visible {
