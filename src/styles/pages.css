@@ -2325,11 +2325,26 @@
 
 @media (max-width: 809.98px) {
   .archive-row {
-    grid-template-columns: 36px 1fr;
-    gap: 10px 14px;
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 8px 12px;
+    align-items: start;
+    padding: 18px 0;
   }
-  .archive-row__asset {
+  .archive-row__index {
+    padding-top: 3px;
+  }
+  .archive-row__main {
+    min-width: 0;
+  }
+  .archive-row .ruri-underline-link {
     grid-column: 2;
+    justify-self: start;
+    margin-top: 4px;
+  }
+  .archive-row__asset,
+  .archive-row__status {
+    grid-column: 2;
+    justify-self: start;
   }
 }
 
@@ -2718,12 +2733,14 @@
 
 @media (max-width: 809.98px) {
   .archive-row--with-thumb {
-    grid-template-columns: 32px 64px minmax(0, 1fr);
-    gap: 10px 12px;
+    grid-template-columns: 28px 64px minmax(0, 1fr);
+    gap: 8px 12px;
+    align-items: start;
   }
   .archive-row__thumb {
     width: 64px;
   }
+  .archive-row--with-thumb .ruri-underline-link,
   .archive-row--with-thumb .archive-row__status {
     grid-column: 3;
     justify-self: start;

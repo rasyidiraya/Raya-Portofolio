@@ -417,6 +417,7 @@
   letter-spacing: 0.05em;
   text-transform: uppercase;
   width: fit-content;
+  white-space: nowrap;
   padding-bottom: 2px;
 }
 
